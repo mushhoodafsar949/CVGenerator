@@ -1,0 +1,349 @@
+.cv-preview {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: visible; // Allow natural expansion
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0; // Remove margin since parent handles spacing
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+
+  h2 {
+    margin: 0;
+    color: #1f2937;
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 0.75rem;
+    
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      
+      .material-icons {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+.cv-document {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  overflow-y: auto;
+  font-family: 'Arial', 'Helvetica', sans-serif; // ATS-friendly font
+  line-height: 1.5; // ATS-friendly line height
+  color: #000000; // High contrast for ATS
+  font-size: 11pt; // Standard ATS font size
+}
+
+/* CV Header */
+.cv-header {
+  border-bottom: 2px solid #3b82f6;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cv-name {
+  font-size: 18pt; // ATS-friendly size
+  font-weight: bold;
+  color: #000000;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #000000; // High contrast for ATS
+  font-size: 11pt;
+  margin-bottom: 0.25rem;
+
+  .material-icons {
+    font-size: 1rem;
+    color: #000000; // Simple black for ATS compatibility
+  }
+
+  a {
+    color: #000000; // Black links for ATS compatibility
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* CV Sections */
+.cv-section {
+  margin-bottom: 2rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.section-title {
+  font-size: 14pt; // ATS-friendly size
+  font-weight: bold;
+  color: #000000;
+  margin: 1rem 0 0.75rem 0;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid #000000; // Stronger border for ATS
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Experience & Education Items */
+.experience-item,
+.education-item {
+  margin-bottom: 1.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.item-content {
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+
+  .item-title-company {
+    flex: 1;
+  }
+
+  .item-title {
+    font-size: 12pt; // ATS-friendly size
+    font-weight: bold;
+    color: #000000;
+    margin: 0 0 0.1rem 0;
+  }
+
+  .item-company {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #000000; // Black for ATS compatibility
+    margin: 0;
+  }
+
+  .item-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+
+    @media (max-width: 768px) {
+      align-items: flex-start;
+    }
+  }
+
+  .item-location {
+    font-weight: 500;
+  }
+
+  .item-dates {
+    white-space: nowrap;
+  }
+
+  .item-description {
+    margin: 0.5rem 0 0 0;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .achievement-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    
+    li {
+      margin-bottom: 0.25rem;
+      line-height: 1.5;
+      
+      // Remove bullet point prefix if it exists in the text
+      &::before {
+        content: none;
+      }
+      
+      // Handle bullet points that start with •
+      &:first-letter {
+        font-weight: normal;
+      }
+    }
+  }
+
+  .item-gpa {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-style: italic;
+  }
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.skill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background-color: #f8fafc;
+  border-radius: 0.375rem;
+  border: 1px solid #e2e8f0;
+
+  .skill-name {
+    font-weight: 500;
+    color: #374151;
+  }
+
+  .skill-level {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 0.25rem;
+    font-weight: 500;
+  }
+}
+
+/* Languages Grid */
+.languages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.language-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background-color: #f0f9ff;
+  border-radius: 0.375rem;
+  border: 1px solid #bae6fd;
+
+  .language-name {
+    font-weight: 500;
+    color: #374151;
+  }
+
+  .language-proficiency {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    background-color: #0ea5e9;
+    color: white;
+    border-radius: 0.25rem;
+    font-weight: 500;
+  }
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #6b7280;
+
+  .material-icons {
+    font-size: 4rem;
+    color: #d1d5db;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: #374151;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .preview-header {
+    display: none;
+  }
+
+  .cv-document {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cv-preview {
+    background: white;
+  }
+
+  .contact-item a {
+    color: #374151 !important;
+    text-decoration: none;
+  }
+
+  .skill-level,
+  .language-proficiency {
+    background-color: #6b7280 !important;
+    color: white !important;
+  }
+
+  .item-company {
+    color: #374151 !important;
+  }
+
+  .section-title {
+    color: #000 !important;
+  }
+} 

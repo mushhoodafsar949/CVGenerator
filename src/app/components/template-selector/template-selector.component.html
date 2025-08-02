@@ -1,0 +1,129 @@
+<div class="template-selector">
+  <!-- Current Template Display -->
+  <div class="current-template" *ngIf="getSelectedTemplate()">
+    <div class="template-header">
+      <div class="template-info">
+        <h3>{{getSelectedTemplate()?.name}}</h3>
+        <p>{{getSelectedTemplate()?.description}}</p>
+        <div class="template-meta">
+          <span class="ats-score">
+            <i class="material-icons">verified</i>
+            {{getSelectedTemplate()?.atsScore}}% ATS Compatible
+          </span>
+                     <span class="template-industries">
+             {{getSelectedTemplate()?.industry?.join(', ') || 'All Industries'}}
+           </span>
+        </div>
+      </div>
+      <button class="btn btn-outline" (click)="toggleSelector()">
+        <i class="material-icons">palette</i>
+        Change Template
+      </button>
+    </div>
+  </div>
+
+  <!-- Template Selector Modal -->
+  <div class="template-modal" *ngIf="showSelector" [class.modal-open]="showSelector" (click)="closeSelector()" (keydown.escape)="closeSelector()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Choose Your CV Template</h2>
+        <button class="close-btn" (click)="closeSelector()" aria-label="Close template selector">
+          <i class="material-icons">close</i>
+        </button>
+      </div>
+
+      <!-- Modal Body with Scrollable Content -->
+      <div class="modal-body">
+        <!-- Recommended Template -->
+        <div class="recommended-section" *ngIf="recommendedTemplate">
+          <h3>Recommended for You</h3>
+        <div class="template-card recommended" 
+             [class.selected]="selectedTemplateId === recommendedTemplate.id"
+             (click)="selectTemplate(recommendedTemplate.id)">
+          <div class="template-preview">
+            <div class="preview-placeholder">
+              <i class="material-icons">description</i>
+              <span>{{recommendedTemplate.name}}</span>
+            </div>
+          </div>
+          <div class="template-details">
+            <h4>{{recommendedTemplate.name}}</h4>
+            <p>{{recommendedTemplate.description}}</p>
+            <div class="template-features">
+              <span class="feature" *ngFor="let feature of recommendedTemplate.features">
+                {{feature}}
+              </span>
+            </div>
+            <div class="template-score">
+              <i class="material-icons">verified</i>
+              {{recommendedTemplate.atsScore}}% ATS Score
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- All Templates -->
+      <div class="templates-section">
+        <h3>All Templates</h3>
+        <div class="templates-grid">
+          <div class="template-card" 
+               *ngFor="let template of templates"
+               [class.selected]="selectedTemplateId === template.id"
+               [class.recommended]="isRecommended(template)"
+               (click)="selectTemplate(template.id)">
+            
+            <div class="template-header-badge" *ngIf="isRecommended(template)">
+              <span class="recommended-badge">Recommended</span>
+            </div>
+            
+            <div class="template-preview">
+              <div class="preview-placeholder" 
+                   [style.background]="template.styles.headerBackground">
+                <i class="material-icons">description</i>
+                <span>{{template.name}}</span>
+              </div>
+            </div>
+            
+            <div class="template-details">
+              <h4>{{template.name}}</h4>
+              <p>{{template.description}}</p>
+              
+              <div class="template-industries">
+                <strong>Best for:</strong> {{template.industry.join(', ')}}
+              </div>
+              
+              <div class="template-features">
+                <span class="feature" *ngFor="let feature of template.features">
+                  {{feature}}
+                </span>
+              </div>
+              
+              <div class="template-footer">
+                <div class="template-score">
+                  <i class="material-icons">verified</i>
+                  {{template.atsScore}}% ATS
+                </div>
+                <button class="select-btn" 
+                        [class.selected]="selectedTemplateId === template.id">
+                  {{selectedTemplateId === template.id ? 'Selected' : 'Select'}}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <!-- Template Tips -->
+        <div class="template-tips">
+          <h4>💡 Template Selection Tips</h4>
+          <ul>
+            <li><strong>Industry Match:</strong> Choose templates that align with your target industry</li>
+            <li><strong>ATS Score:</strong> Higher scores mean better compatibility with applicant tracking systems</li>
+            <li><strong>Experience Level:</strong> Executive templates work best for senior positions</li>
+            <li><strong>Personal Style:</strong> Select a design that reflects your professional personality</li>
+          </ul>
+        </div>
+      </div> <!-- End modal-body -->
+    </div> <!-- End modal-content -->
+  </div>
+</div> 

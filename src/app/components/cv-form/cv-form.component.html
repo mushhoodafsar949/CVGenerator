@@ -1,0 +1,226 @@
+<form [formGroup]="cvForm" class="cv-form">
+  <div class="form-header">
+    <h2>Create Your CV</h2>
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="loadSampleData()">Load Sample</button>
+      <button type="button" class="btn btn-secondary" (click)="clearForm()">Clear Form</button>
+    </div>
+  </div>
+  
+  <!-- Personal Information Section -->
+  <div class="form-section" formGroupName="personalInfo">
+    <h3>Personal Information</h3>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="fullName" class="form-label">Full Name *</label>
+        <input type="text" id="fullName" formControlName="fullName" class="form-control" placeholder="John Doe">
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email" class="form-label">Email *</label>
+        <input type="email" id="email" formControlName="email" class="form-control" placeholder="john.doe@example.com">
+      </div>
+      <div class="form-group">
+        <label for="phone" class="form-label">Phone *</label>
+        <input type="tel" id="phone" formControlName="phone" class="form-control" placeholder="+1 (555) 123-4567">
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="location" class="form-label">Location</label>
+        <input type="text" id="location" formControlName="location" class="form-control" placeholder="New York, NY">
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="linkedin" class="form-label">LinkedIn</label>
+        <input type="url" id="linkedin" formControlName="linkedin" class="form-control" placeholder="https://linkedin.com/in/johndoe">
+      </div>
+      <div class="form-group">
+        <label for="website" class="form-label">Website</label>
+        <input type="url" id="website" formControlName="website" class="form-control" placeholder="https://johndoe.com">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="summary" class="form-label">Professional Summary</label>
+      <textarea id="summary" formControlName="summary" class="form-control" rows="4" 
+                placeholder="Brief summary of your professional experience and goals..."></textarea>
+    </div>
+  </div>
+
+  <!-- Experience Section -->
+  <div class="form-section">
+    <div class="section-header">
+      <h3>Work Experience</h3>
+      <button type="button" class="btn btn-primary" (click)="addExperience()">Add Experience</button>
+    </div>
+    
+    <div formArrayName="experience" class="form-array">
+      <div *ngFor="let exp of experience.controls; let i = index" [formGroupName]="i" class="array-item">
+        <div class="array-item-header">
+          <h4>Experience {{i + 1}}</h4>
+          <button type="button" class="btn btn-secondary" (click)="removeExperience(i)" 
+                  [disabled]="experience.length === 1">Remove</button>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Job Title</label>
+            <input type="text" formControlName="title" class="form-control" placeholder="Software Engineer">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company</label>
+            <input type="text" formControlName="company" class="form-control" placeholder="Tech Corp">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input type="text" formControlName="location" class="form-control" placeholder="San Francisco, CA">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Start Date</label>
+            <input type="month" formControlName="startDate" class="form-control">
+          </div>
+          <div class="form-group" *ngIf="!exp.get('current')?.value">
+            <label class="form-label">End Date</label>
+            <input type="month" formControlName="endDate" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="current"> Current Position
+            </label>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea formControlName="description" class="form-control" rows="3" 
+                    placeholder="Describe your responsibilities and achievements..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education Section -->
+  <div class="form-section">
+    <div class="section-header">
+      <h3>Education</h3>
+      <button type="button" class="btn btn-primary" (click)="addEducation()">Add Education</button>
+    </div>
+    
+    <div formArrayName="education" class="form-array">
+      <div *ngFor="let edu of education.controls; let i = index" [formGroupName]="i" class="array-item">
+        <div class="array-item-header">
+          <h4>Education {{i + 1}}</h4>
+          <button type="button" class="btn btn-secondary" (click)="removeEducation(i)" 
+                  [disabled]="education.length === 1">Remove</button>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Degree</label>
+            <input type="text" formControlName="degree" class="form-control" placeholder="Bachelor of Science">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Institution</label>
+            <input type="text" formControlName="institution" class="form-control" placeholder="University Name">
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input type="text" formControlName="location" class="form-control" placeholder="City, State">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Graduation Date</label>
+            <input type="month" formControlName="graduationDate" class="form-control">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">GPA (Optional)</label>
+          <input type="text" formControlName="gpa" class="form-control" placeholder="3.8/4.0">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Section -->
+  <div class="form-section">
+    <div class="section-header">
+      <h3>Skills</h3>
+      <button type="button" class="btn btn-primary" (click)="addSkill()">Add Skill</button>
+    </div>
+    
+    <div formArrayName="skills" class="form-array">
+      <div *ngFor="let skill of skills.controls; let i = index" [formGroupName]="i" class="array-item skill-item">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Skill</label>
+            <input type="text" formControlName="name" class="form-control" placeholder="JavaScript">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Level</label>
+            <select formControlName="level" class="form-control">
+              <option value="">Select Level</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Expert">Expert</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button type="button" class="btn btn-secondary" (click)="removeSkill(i)" 
+                    [disabled]="skills.length === 1">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Languages Section -->
+  <div class="form-section">
+    <div class="section-header">
+      <h3>Languages</h3>
+      <button type="button" class="btn btn-primary" (click)="addLanguage()">Add Language</button>
+    </div>
+    
+    <div formArrayName="languages" class="form-array">
+      <div *ngFor="let lang of languages.controls; let i = index" [formGroupName]="i" class="array-item language-item">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Language</label>
+            <input type="text" formControlName="name" class="form-control" placeholder="English">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Proficiency</label>
+            <select formControlName="proficiency" class="form-control">
+              <option value="">Select Proficiency</option>
+              <option value="Native">Native</option>
+              <option value="Fluent">Fluent</option>
+              <option value="Professional">Professional</option>
+              <option value="Conversational">Conversational</option>
+              <option value="Basic">Basic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button type="button" class="btn btn-secondary" (click)="removeLanguage(i)" 
+                    [disabled]="languages.length === 1">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form> 

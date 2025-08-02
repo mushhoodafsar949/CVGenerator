@@ -1,0 +1,104 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden; // Prevent horizontal scroll
+  
+  // Ensure the container can handle dynamic content
+  position: relative;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem 0;
+  text-align: center;
+  
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    font-size: 1.125rem;
+    opacity: 0.9;
+  }
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; // Add consistent spacing between job analyzer and main layout
+}
+
+.cv-generator-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start; // Align items to start to prevent stretching
+  flex: 1; // Allow the layout to grow and shrink properly
+  
+  @media (max-width: 968px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  @media (max-width: 768px) {
+    gap: 1rem;
+  }
+}
+
+.form-section {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; // Add consistent spacing between child components
+  overflow: visible; // Ensure content can expand properly
+  
+  @media (max-width: 768px) {
+    padding: 1rem;
+    gap: 1rem;
+  }
+}
+
+.preview-section {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+  max-height: calc(100vh - 4rem); // Prevent overflow beyond viewport
+  overflow-y: auto; // Allow scrolling if content is too tall
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; // Consistent spacing between template selector and CV preview
+  
+  @media (max-width: 768px) {
+    position: static; // Remove sticky behavior on mobile
+    padding: 1rem;
+    gap: 1rem;
+    max-height: none; // Remove height constraint on mobile
+  }
+}
+
+.app-footer {
+  background-color: #1f2937;
+  color: white;
+  padding: 1rem 0;
+  text-align: center;
+  margin-top: auto;
+  
+  p {
+    margin: 0;
+    opacity: 0.8;
+  }
+} 

@@ -1,0 +1,64 @@
+<div class="app-container">
+  <!-- Skip links for keyboard navigation -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#cv-form" class="skip-link">Skip to CV form</a>
+  <a href="#cv-preview" class="skip-link">Skip to CV preview</a>
+  
+  <header class="app-header" role="banner">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="app-title">CV Generator</h1>
+        <p class="app-subtitle">Create Professional, ATS-Friendly Resumes</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" role="main" aria-label="CV Generator Application">
+    <div class="container">
+      <!-- Job Analyzer Section -->
+      <section aria-labelledby="job-analyzer-heading">
+        <h2 id="job-analyzer-heading" class="sr-only">Job Description Analysis</h2>
+        <app-job-analyzer [cvData]="cvData" (cvUpdate)="onCvDataChange($event)"></app-job-analyzer>
+      </section>
+      
+      <div class="cv-generator-layout">
+        <section class="form-section" aria-labelledby="cv-form-heading">
+          <h2 id="cv-form-heading" class="sr-only">CV Information Form</h2>
+          
+          <!-- ATS Score Widget -->
+          <app-ats-score [cvData]="cvData"></app-ats-score>
+          
+          <!-- CV Form -->
+          <div id="cv-form">
+            <app-cv-form (cvDataChange)="onCvDataChange($event)"></app-cv-form>
+          </div>
+        </section>
+        
+        <section class="preview-section" aria-labelledby="cv-preview-heading">
+          <h2 id="cv-preview-heading" class="sr-only">CV Preview and Templates</h2>
+          
+          <!-- Template Selector -->
+          <app-template-selector 
+            [cvData]="cvData" 
+            [selectedTemplateId]="selectedTemplateId"
+            (templateChange)="onTemplateChange($event)">
+          </app-template-selector>
+          
+          <!-- CV Preview -->
+          <div id="cv-preview">
+            <app-cv-preview 
+              [cvData]="cvData" 
+              [selectedTemplateId]="selectedTemplateId">
+            </app-cv-preview>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2024 CV Generator. Built with Passion by Mushhood.</p>
+    </div>
+  </footer>
+</div> 

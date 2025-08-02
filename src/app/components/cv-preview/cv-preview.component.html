@@ -1,0 +1,128 @@
+<div class="cv-preview">
+  <div class="preview-header">
+    <h2>Professional Software Engineer CV</h2>
+    <div class="action-buttons" *ngIf="hasValidData()">
+      <button class="btn btn-primary" (click)="downloadPDF()">
+        <i class="material-icons">download</i>
+        Download PDF
+      </button>
+      <button class="btn btn-secondary" (click)="printCV()">
+        <i class="material-icons">print</i>
+        Print
+      </button>
+    </div>
+  </div>
+
+        <div id="cv-document" class="cv-document" *ngIf="hasValidData(); else emptyState" [ngStyle]="templateStyles">
+    <!-- Header Section -->
+    <div class="cv-header">
+      <h1 class="cv-name">{{personalInfo.fullName}}</h1>
+      <div class="cv-contact">
+        <div class="contact-item" *ngIf="personalInfo.email">
+          <i class="material-icons">email</i>
+          <span>{{personalInfo.email}}</span>
+        </div>
+        <div class="contact-item" *ngIf="personalInfo.phone">
+          <i class="material-icons">phone</i>
+          <span>{{personalInfo.phone}}</span>
+        </div>
+        <div class="contact-item" *ngIf="personalInfo.location">
+          <i class="material-icons">location_on</i>
+          <span>{{personalInfo.location}}</span>
+        </div>
+        <div class="contact-item" *ngIf="personalInfo.linkedin">
+          <i class="material-icons">link</i>
+          <a [href]="personalInfo.linkedin" target="_blank">LinkedIn</a>
+        </div>
+        <div class="contact-item" *ngIf="personalInfo.website">
+          <i class="material-icons">web</i>
+          <a [href]="personalInfo.website" target="_blank">Website</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="cv-section" *ngIf="personalInfo.summary">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary-text">{{personalInfo.summary}}</p>
+    </div>
+
+    <!-- Experience Section -->
+    <div class="cv-section" *ngIf="hasExperienceData()">
+      <h2 class="section-title">Work Experience</h2>
+      <div class="experience-item" *ngFor="let exp of experience">
+        <div *ngIf="exp.title || exp.company" class="item-content">
+          <div class="item-header">
+            <div class="item-title-company">
+              <h3 class="item-title" *ngIf="exp.title">{{exp.title}}</h3>
+              <h4 class="item-company" *ngIf="exp.company">{{exp.company}}</h4>
+            </div>
+            <div class="item-meta">
+              <span class="item-location" *ngIf="exp.location">{{exp.location}}</span>
+              <span class="item-dates" *ngIf="exp.startDate">
+                {{formatDate(exp.startDate)}} - 
+                <span *ngIf="exp.current; else endDate">Present</span>
+                <ng-template #endDate>{{formatDate(exp.endDate)}}</ng-template>
+              </span>
+            </div>
+          </div>
+          <div class="item-description" *ngIf="exp.description">
+            <ul class="achievement-list">
+              <li *ngFor="let achievement of formatDescription(exp.description)">{{achievement}}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education Section -->
+    <div class="cv-section" *ngIf="hasEducationData()">
+      <h2 class="section-title">Education</h2>
+      <div class="education-item" *ngFor="let edu of education">
+        <div *ngIf="edu.degree || edu.institution" class="item-content">
+          <div class="item-header">
+            <div class="item-title-company">
+              <h3 class="item-title" *ngIf="edu.degree">{{edu.degree}}</h3>
+              <h4 class="item-company" *ngIf="edu.institution">{{edu.institution}}</h4>
+            </div>
+            <div class="item-meta">
+              <span class="item-location" *ngIf="edu.location">{{edu.location}}</span>
+              <span class="item-dates" *ngIf="edu.graduationDate">{{formatDate(edu.graduationDate)}}</span>
+            </div>
+          </div>
+          <p class="item-gpa" *ngIf="edu.gpa">GPA: {{edu.gpa}}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="cv-section" *ngIf="hasSkillsData()">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-item" *ngFor="let skill of skills">
+          <span *ngIf="skill.name" class="skill-name">{{skill.name}}</span>
+          <span *ngIf="skill.level" class="skill-level">{{skill.level}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Languages Section -->
+    <div class="cv-section" *ngIf="hasLanguagesData()">
+      <h2 class="section-title">Languages</h2>
+      <div class="languages-grid">
+        <div class="language-item" *ngFor="let lang of languages">
+          <span *ngIf="lang.name" class="language-name">{{lang.name}}</span>
+          <span *ngIf="lang.proficiency" class="language-proficiency">{{lang.proficiency}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <i class="material-icons">description</i>
+      <h3>Your CV Preview Will Appear Here</h3>
+      <p>Start filling out the form to see your CV preview</p>
+    </div>
+  </ng-template>
+</div> 

@@ -1,0 +1,412 @@
+<div class="job-analyzer">
+  <!-- Notification -->
+  <div class="notification" *ngIf="notification" [class]="'notification-' + notification.type">
+    <div class="notification-content">
+      <i class="material-icons">
+        {{notification.type === 'success' ? 'check_circle' : 
+          notification.type === 'error' ? 'error' : 
+          notification.type === 'warning' ? 'warning' : 'info'}}
+      </i>
+      <span>{{notification.message}}</span>
+      <button class="notification-close" (click)="hideNotification()">
+        <i class="material-icons">close</i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Input Section -->
+  <div class="analyzer-input" *ngIf="!showResults">
+    <div class="input-header">
+      <h2>🎯 Job Description Analyzer</h2>
+      <p>Paste a LinkedIn job description to get personalized CV optimization suggestions</p>
+    </div>
+
+    <div class="input-controls">
+      <button 
+        class="btn btn-outline" 
+        (click)="loadSampleJob()"
+        aria-label="Load sample job description for testing"
+        type="button">
+        <i class="material-icons" aria-hidden="true">assignment</i>
+        Load Sample Job
+      </button>
+      <button 
+        class="btn btn-outline" 
+        (click)="clearAnalysis()" 
+        *ngIf="jobDescription"
+        aria-label="Clear job description and analysis results"
+        type="button">
+        <i class="material-icons" aria-hidden="true">clear</i>
+        Clear
+      </button>
+    </div>
+
+    <div class="input-section">
+      <label for="jobDescription" class="form-label">Job Description</label>
+      <textarea 
+        id="jobDescription"
+        [(ngModel)]="jobDescription"
+        class="job-input"
+        rows="15"
+        aria-label="Job description input field"
+        aria-describedby="job-description-help"
+        placeholder="Paste the full job description here..."
+        [attr.aria-invalid]="!jobDescription.trim() && jobDescription.length > 0 ? 'true' : 'false'">
+      </textarea>
+      
+      <div 
+        id="job-description-help" 
+        class="sr-only"
+        aria-live="polite">
+        Paste a job description from LinkedIn, company website, or job board. The analyzer will extract required skills, experience requirements, keywords, technologies, and education requirements to provide personalized CV optimization suggestions.
+      </div>
+    </div>
+
+    <div class="input-actions">
+      <button 
+        class="btn btn-primary analyze-btn" 
+        (click)="analyzeJob()"
+        [disabled]="!jobDescription.trim() || isAnalyzing"
+        [attr.aria-label]="isAnalyzing ? 'Analyzing job description, please wait' : 'Analyze job description to get CV optimization suggestions'"
+        [attr.aria-describedby]="isAnalyzing ? 'analyzing-status' : null"
+        type="button">
+        <div class="btn-content">
+          <div 
+            class="loading-spinner" 
+            *ngIf="isAnalyzing"
+            role="status"
+            aria-label="Loading">
+          </div>
+          <i class="material-icons" *ngIf="!isAnalyzing" aria-hidden="true">analytics</i>
+          <span>{{isAnalyzing ? 'Analyzing...' : 'Analyze Job Description'}}</span>
+        </div>
+      </button>
+      
+      <div 
+        id="analyzing-status" 
+        class="sr-only" 
+        *ngIf="isAnalyzing"
+        aria-live="polite">
+        Analyzing job description. This may take a few moments.
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div class="analyzer-results" *ngIf="showResults && analysis">
+    <!-- Results Header -->
+    <div class="results-header">
+      <div class="job-info">
+        <h2>{{formatJobTitle()}}</h2>
+        <p>{{formatCompanyName()}}</p>
+        <div class="match-score-summary">
+          <div class="match-circle" [style.color]="getMatchScoreColor()">
+            <span class="match-number">{{analysis.matchScore}}%</span>
+            <span class="match-label">Match</span>
+          </div>
+          <div class="match-description">
+            <strong>{{getMatchScoreDescription()}}</strong>
+            <p>Based on your current CV profile</p>
+          </div>
+        </div>
+      </div>
+      <div class="results-actions">
+        <button class="btn btn-outline" (click)="exportAnalysis()">
+          <i class="material-icons">download</i>
+          Export Analysis
+        </button>
+        <button class="btn btn-secondary" (click)="clearAnalysis()">
+          <i class="material-icons">arrow_back</i>
+          Analyze Another Job
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+      <button 
+        class="tab-btn"
+        [class.active]="selectedTab === 'overview'"
+        (click)="selectTab('overview')">
+        <i class="material-icons">dashboard</i>
+        Overview
+      </button>
+      <button 
+        class="tab-btn"
+        [class.active]="selectedTab === 'skills'"
+        (click)="selectTab('skills')">
+        <i class="material-icons">build</i>
+        Skills Analysis
+        <span class="tab-badge">{{analysis.requiredSkills.length}}</span>
+      </button>
+      <button 
+        class="tab-btn"
+        [class.active]="selectedTab === 'suggestions'"
+        (click)="selectTab('suggestions')">
+        <i class="material-icons">lightbulb</i>
+        Suggestions
+        <span class="tab-badge">{{analysis.suggestions.length}}</span>
+      </button>
+      <button 
+        class="tab-btn"
+        [class.active]="selectedTab === 'match'"
+        (click)="selectTab('match')">
+        <i class="material-icons">assessment</i>
+        Match Details
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- Overview Tab -->
+      <div class="tab-panel" *ngIf="selectedTab === 'overview'">
+        <div class="overview-grid">
+          <!-- Quick Stats -->
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="material-icons">trending_up</i>
+            </div>
+            <div class="stat-content">
+              <h3>{{analysis.matchScore}}%</h3>
+              <p>Job Match Score</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="material-icons">build</i>
+            </div>
+            <div class="stat-content">
+              <h3>{{analysis.requiredSkills.length}}</h3>
+              <p>Required Skills</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="material-icons">lightbulb</i>
+            </div>
+            <div class="stat-content">
+              <h3>{{analysis.suggestions.length}}</h3>
+              <p>Improvement Tips</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="material-icons">work</i>
+            </div>
+            <div class="stat-content">
+              <h3>{{analysis.experience.level}}</h3>
+              <p>Experience Level</p>
+            </div>
+          </div>
+
+          <!-- Key Insights -->
+          <div class="insights-section">
+            <h3>🎯 Key Insights</h3>
+            
+            <div class="insight-item" *ngIf="hasExperienceRequirement()">
+              <i class="material-icons">schedule</i>
+              <div>
+                <strong>Experience Required:</strong> 
+                {{getExperienceRange()}} years
+              </div>
+            </div>
+
+            <div class="insight-item" *ngIf="hasKeywords()">
+              <i class="material-icons">tag</i>
+              <div>
+                <strong>Top Keywords:</strong> 
+                {{getTopKeywords()}}
+              </div>
+            </div>
+
+            <div class="insight-item" *ngIf="hasTechnologies()">
+              <i class="material-icons">computer</i>
+              <div>
+                <strong>Technologies:</strong> 
+                {{getTopTechnologies()}}
+              </div>
+            </div>
+
+            <div class="insight-item" *ngIf="hasSoftSkills()">
+              <i class="material-icons">people</i>
+              <div>
+                <strong>Soft Skills:</strong> 
+                {{getTopSoftSkills()}}
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="quick-actions">
+            <h3>⚡ Quick Actions</h3>
+            <button 
+              class="action-btn primary" 
+              (click)="addAllCriticalSkills()"
+              *ngIf="hasCriticalMissingSkills()">
+              <i class="material-icons">add_circle</i>
+              Add Critical Skills to CV
+            </button>
+            <button class="action-btn secondary" (click)="selectTab('suggestions')">
+              <i class="material-icons">tips_and_updates</i>
+              View All Suggestions
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Analysis Tab -->
+      <div class="tab-panel" *ngIf="selectedTab === 'skills'">
+        <div class="skills-analysis">
+          <div class="skills-summary">
+            <h3>Skills Breakdown</h3>
+            <div class="skills-stats">
+              <div class="skill-stat">
+                <span class="stat-number">{{getSkillsYouHave()}}</span>
+                <span class="stat-label">Skills You Have</span>
+              </div>
+              <div class="skill-stat missing">
+                <span class="stat-number">{{getMissingSkillsCount()}}</span>
+                <span class="stat-label">Missing Skills</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-list">
+            <div 
+              class="skill-card" 
+              *ngFor="let skill of analysis.requiredSkills"
+              [class.in-cv]="skill.inYourCV"
+              [class.critical]="skill.importance === 'critical'"
+              [class.important]="skill.importance === 'important'">
+              
+              <div class="skill-header">
+                <div class="skill-info">
+                  <h4>{{skill.name}}</h4>
+                  <span class="skill-category">{{skill.category}}</span>
+                </div>
+                <div class="skill-status">
+                  <i class="material-icons" [style.color]="getSkillColor(skill)">
+                    {{getSkillIcon(skill)}}
+                  </i>
+                  <span class="skill-frequency">{{skill.frequency}}x mentioned</span>
+                </div>
+              </div>
+
+              <div class="skill-details">
+                <div class="skill-importance" [class]="skill.importance">
+                  {{skill.importance | titlecase}} Skill
+                </div>
+                <button 
+                  class="add-skill-btn" 
+                  *ngIf="!skill.inYourCV"
+                  (click)="addSkillToCV(skill.name)">
+                  <i class="material-icons">add</i>
+                  Add to CV
+                </button>
+                <span class="in-cv-badge" *ngIf="skill.inYourCV">
+                  <i class="material-icons">check</i>
+                  In Your CV
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestions Tab -->
+      <div class="tab-panel" *ngIf="selectedTab === 'suggestions'">
+        <div class="suggestions-list">
+          <h3>💡 Personalized Suggestions</h3>
+          
+          <div 
+            class="suggestion-card" 
+            *ngFor="let suggestion of analysis.suggestions"
+            [class]="suggestion.priority">
+            
+            <div class="suggestion-header">
+              <div class="suggestion-priority" [style.color]="getPriorityColor(suggestion.priority)">
+                <i class="material-icons">
+                  {{suggestion.priority === 'high' ? 'priority_high' : 
+                    suggestion.priority === 'medium' ? 'warning' : 'info'}}
+                </i>
+                {{suggestion.priority | titlecase}} Priority
+              </div>
+              <div class="suggestion-section">{{suggestion.section}}</div>
+            </div>
+
+            <div class="suggestion-content">
+              <h4>{{suggestion.suggestion}}</h4>
+              <p class="suggestion-reason">{{suggestion.reason}}</p>
+              <p class="suggestion-impact"><strong>Impact:</strong> {{suggestion.impact}}</p>
+            </div>
+
+            <div class="suggestion-actions">
+              <button 
+                class="btn btn-primary btn-sm" 
+                (click)="applySuggestion(suggestion)"
+                *ngIf="suggestion.type === 'skill'">
+                <i class="material-icons">add</i>
+                Apply Suggestion
+              </button>
+            </div>
+          </div>
+
+          <div class="no-suggestions" *ngIf="analysis.suggestions.length === 0">
+            <i class="material-icons">check_circle</i>
+            <h4>Excellent! Your CV looks well-optimized for this job.</h4>
+            <p>Consider reviewing the skills analysis for minor improvements.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Match Details Tab -->
+      <div class="tab-panel" *ngIf="selectedTab === 'match'">
+        <div class="match-details">
+          <div class="match-score-detailed">
+            <h3>Detailed Match Analysis</h3>
+            <div class="score-breakdown">
+              <div class="score-category">
+                <span class="category-name">Skills Match</span>
+                <div class="score-bar">
+                  <div class="score-fill" [style.width.%]="analysis.matchScore"></div>
+                </div>
+                <span class="score-value">{{analysis.matchScore}}%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="keywords-section">
+            <h4>🔍 Key Terms Analysis</h4>
+            <div class="keywords-grid">
+              <span class="keyword-tag" *ngFor="let keyword of getTopKeywordsForDisplay()">
+                {{keyword}}
+              </span>
+            </div>
+          </div>
+
+          <div class="action-verbs-section" *ngIf="hasActionVerbs()">
+            <h4>💪 Recommended Action Verbs</h4>
+            <div class="action-verbs-grid">
+              <span class="action-verb" *ngFor="let verb of analysis.actionVerbs">
+                {{verb}}
+              </span>
+            </div>
+            <p class="section-tip">Use these action verbs in your experience descriptions to match the job requirements.</p>
+          </div>
+
+          <div class="industry-terms-section" *ngIf="hasIndustryTerms()">
+            <h4>🏢 Industry Terms</h4>
+            <div class="industry-terms">
+              <span class="industry-term" *ngFor="let term of analysis.industryTerms">
+                {{term}}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 

@@ -1,0 +1,88 @@
+<div class="ats-score-widget" *ngIf="atsScore">
+  <!-- Main Score Display -->
+  <div class="score-header">
+    <div class="score-circle">
+      <div class="circle-progress" [style.border-color]="getScoreColor()">
+        <div class="score-value" [style.color]="getScoreColor()">
+          {{atsScore.overallScore}}
+        </div>
+        <div class="score-label">ATS Score</div>
+      </div>
+    </div>
+    <div class="score-info">
+      <h3>{{getScoreDescription()}}</h3>
+      <p class="score-subtitle">Based on ATS scanning algorithms</p>
+      <button class="btn btn-link" (click)="toggleDetails()">
+        {{showDetails ? 'Hide Details' : 'View Details'}}
+        <i class="material-icons">{{showDetails ? 'expand_less' : 'expand_more'}}</i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Suggestions -->
+  <div class="quick-suggestions" *ngIf="atsScore.suggestions.length > 0">
+    <h4>🚀 Quick Wins</h4>
+    <ul class="suggestion-list">
+      <li *ngFor="let suggestion of atsScore.suggestions.slice(0, 3)">
+        <i class="material-icons">lightbulb</i>
+        {{suggestion}}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Detailed Breakdown -->
+  <div class="score-details" *ngIf="showDetails">
+    <h4>Detailed Analysis</h4>
+    
+    <div class="category-scores">
+      <div class="category" *ngFor="let category of atsScore.categories | keyvalue">
+        <div class="category-header">
+          <span class="category-name">{{getCategoryDisplayName(category.key)}}</span>
+          <span class="category-score">{{category.value.score}}/{{category.value.maxScore}}</span>
+        </div>
+        
+        <div class="progress-bar">
+          <div class="progress-fill" 
+               [style.width.%]="getProgressWidth(category.value)"
+               [style.background-color]="getCategoryColor(category.value)">
+          </div>
+        </div>
+        
+        <div class="category-suggestions" *ngIf="category.value.suggestions.length > 0">
+          <ul>
+            <li *ngFor="let suggestion of category.value.suggestions">
+              <i class="material-icons">arrow_forward</i>
+              {{suggestion}}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATS Tips -->
+    <div class="ats-tips">
+      <h5>💡 ATS Optimization Tips</h5>
+      <div class="tips-grid">
+        <div class="tip">
+          <strong>Use Keywords:</strong> Include job-specific keywords from the job description
+        </div>
+        <div class="tip">
+          <strong>Standard Formats:</strong> Use standard date formats and section headers
+        </div>
+        <div class="tip">
+          <strong>Simple Layout:</strong> Avoid complex formatting, tables, and graphics
+        </div>
+        <div class="tip">
+          <strong>File Format:</strong> Save as PDF and plain text for maximum compatibility
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ats-score-placeholder" *ngIf="!atsScore">
+  <div class="placeholder-content">
+    <i class="material-icons">assessment</i>
+    <p>Fill in your CV details to see your ATS compatibility score</p>
+  </div>
+</div> 

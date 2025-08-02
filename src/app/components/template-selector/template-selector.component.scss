@@ -1,0 +1,559 @@
+.template-selector {
+  margin-bottom: 0; // Remove margin since parent container handles spacing
+  width: 100%;
+  max-width: 100%;
+}
+
+.current-template {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.template-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.template-info {
+  flex: 1;
+  
+  h3 {
+    margin: 0 0 0.5rem 0;
+    color: #1f2937;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  
+  p {
+    margin: 0 0 0.75rem 0;
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}
+
+.template-meta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  
+  @media (max-width: 480px) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.ats-score {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #10b981;
+  font-size: 0.75rem;
+  font-weight: 600;
+  
+  .material-icons {
+    font-size: 1rem;
+  }
+}
+
+.template-industries {
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+// Import the mixins to use proper design system
+@import '../../../scss/variables';
+@import '../../../scss/mixins';
+
+// Modal Styles
+.template-modal {
+  @include modal-overlay(z-index(modal), rgba(0, 0, 0, 0.9));
+  animation: fadeIn 0.3s ease-out;
+  
+  // Ensure complete coverage and highest priority
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 10000 !important; // Force higher than any other element
+  
+  // Enhanced backdrop
+  background: rgba(0, 0, 0, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.modal-content {
+  @include modal-content(1200px, spacing(0));
+  animation: slideIn 0.3s ease-out;
+  
+  // Force proper positioning and stacking
+  position: relative !important;
+  z-index: 10001 !important; // Higher than modal backdrop
+  margin: auto !important;
+  
+  // Enhanced appearance
+  background: white !important;
+  border-radius: radius(xxxl) !important;
+  width: 90% !important;
+  max-width: 1200px !important;
+  max-height: 90vh !important;
+  
+  // Better shadow and styling
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6) !important;
+  
+  // Layout structure
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  
+  // Custom scrollbar for modal content
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+    
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2.5rem;
+  border-bottom: 2px solid #e5e7eb;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 1.5rem 1.5rem 0 0; // Match modal border radius
+  flex-shrink: 0; // Prevent header from shrinking
+  
+  h2 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 1.875rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .close-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+    font-size: 1.25rem;
+    
+    &:hover {
+      background: rgba(59, 130, 246, 0.1);
+      color: #3b82f6;
+      transform: scale(1.1);
+    }
+    
+    .material-icons {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+// Modal Content Body (scrollable area)
+.modal-body {
+  flex: 1; // Take remaining space
+  overflow-y: auto; // Enable scrolling
+  overflow-x: hidden; // Prevent horizontal scroll
+  
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+    
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+// Recommended Section
+.recommended-section {
+  padding: 2rem 2.5rem;
+  border-bottom: 2px solid #e5e7eb;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  
+  h3 {
+    margin: 0 0 1.5rem 0;
+    color: #1f2937;
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    &:before {
+      content: "🎯";
+      font-size: 1.5rem;
+    }
+  }
+}
+
+// Templates Section  
+.templates-section {
+  padding: 2rem 2.5rem 3rem;
+  background: #fafbfc;
+  
+  h3 {
+    margin: 0 0 1.5rem 0;
+    color: #1f2937;
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    &:before {
+      content: "📋";
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); // Optimized for better fit
+  gap: 1.5rem; // Balanced spacing
+  margin-top: 1rem;
+  padding: 0 0.5rem; // Small padding to prevent edge touching
+  
+  // Ensure proper alignment and spacing
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat(3, 1fr); // Three columns on large screens
+    gap: 2rem;
+  }
+  
+  @media (min-width: 900px) and (max-width: 1199px) {
+    grid-template-columns: repeat(2, 1fr); // Two columns on medium screens
+    gap: 1.5rem;
+  }
+  
+  @media (max-width: 899px) {
+    grid-template-columns: 1fr; // Single column on smaller screens
+    gap: 1rem;
+    padding: 0;
+  }
+}
+
+// Template Card Styles
+.template-card {
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background: white;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  
+  &:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+    transform: translateY(-2px);
+  }
+  
+  &.selected {
+    border-color: #10b981;
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15);
+    
+    .select-btn {
+      background: #10b981;
+      color: white;
+      
+      &:hover {
+        background: #059669;
+      }
+    }
+  }
+  
+  &.recommended {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  }
+}
+
+.template-header-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+}
+
+.recommended-badge {
+  background: #f59e0b;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.template-preview {
+  height: 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  
+  .material-icons {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+  }
+  
+  span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 0.9;
+  }
+}
+
+.template-details {
+  padding: 1.5rem;
+  
+  h4 {
+    margin: 0 0 0.5rem 0;
+    color: #1f2937;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  
+  p {
+    margin: 0 0 1rem 0;
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}
+
+.template-industries {
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+  
+  strong {
+    color: #374151;
+  }
+}
+
+.template-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  
+  .feature {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid #d1d5db;
+  }
+}
+
+.template-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.template-score {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #10b981;
+  font-size: 0.75rem;
+  font-weight: 600;
+  
+  .material-icons {
+    font-size: 1rem;
+  }
+}
+
+.select-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+  }
+  
+  &.selected {
+    background: #10b981;
+    
+    &:hover {
+      background: #059669;
+    }
+  }
+}
+
+// Template Tips
+.template-tips {
+  background: linear-gradient(135deg, #fef7cd 0%, #fef3c7 100%);
+  padding: 2rem 2.5rem;
+  border-top: 2px solid #f59e0b;
+  border-radius: 0 0 1.5rem 1.5rem; // Match modal border radius
+  
+  h4 {
+    margin: 0 0 1.5rem 0;
+    color: #92400e;
+    font-size: 1.125rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    
+    li {
+      margin-bottom: 0.75rem;
+      color: #78350f;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding-left: 1.5rem;
+      position: relative;
+      
+      &:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #f59e0b;
+        font-weight: bold;
+      }
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+      
+      strong {
+        color: #374151;
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Responsive Design
+@media (max-width: 640px) {
+  .template-modal {
+    padding: 0.5rem;
+  }
+  
+  .modal-content {
+    width: 98%; // Nearly full width on mobile
+    max-height: 92vh; // More height on mobile
+    border-radius: 0.75rem; // Slightly smaller border radius
+  }
+  
+  .modal-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .recommended-section,
+  .templates-section {
+    padding: 1.5rem;
+  }
+  
+  .template-tips {
+    padding: 1rem 1.5rem;
+  }
+  
+  .templates-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .template-card {
+    .template-details {
+      padding: 1rem;
+    }
+  }
+} 
